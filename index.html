@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Razieh Taheri Afarani – Computational physical chemistry</title>
+<title>Razieh Taheri Afarani – Statistical physics of charged liposomes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -96,6 +96,8 @@ footer a{color:#9fe0f5}
 #lipo{display:block;width:100%;aspect-ratio:1/1;touch-action:pan-y;cursor:grab}#lipo:active{cursor:grabbing}
 .hint{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;font-size:.8rem;color:#7f97ab}
 .sys-text p{margin:0 0 14px;color:#cfdce8;font-size:1.02rem}
+.npstate{margin:4px 0 16px;padding:12px 14px;border-left:3px solid #a35cff;background:rgba(163,92,255,.12);border-radius:8px;color:#e6ecf3;font-size:.95rem;min-height:3.2em}
+.npstate b{color:#fff}
 .sys-text .note{color:#8fa5b8;font-size:.88rem;margin-top:18px}
 .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:22px 0 18px}
 .ctrl>span{font-weight:600;font-size:.92rem;color:#eaf1f7}
@@ -121,12 +123,12 @@ button.seg{border:1px solid #35506a;border-radius:999px}
 <canvas aria-hidden="true"></canvas>
 <div class="in">
 <h1>Razieh Taheri Afarani</h1>
-<p class="lead">I build classical density functional theory codes to study how ions arrange themselves around charged liposomes, and what that means for stability and drug delivery.</p>
+<p class="lead">I use statistical physics, in the form of classical density functional theory, to study how ions arrange themselves around charged liposomes, and what that means for stability and drug delivery.</p>
 <div class="cta"><a class="btn" href="#research">See my research</a><a class="btn ghost" href="https://mail.google.com/mail/?view=cm&fs=1&to=razietaheri99@gmail.com" target="_blank" rel="noopener" data-copy="razietaheri99@gmail.com">Email me</a></div>
 <dl class="facts">
 <div><dt>Degree</dt><dd>MSc Physical Chemistry, Isfahan University of Technology</dd></div>
 <div><dt>Advisor</dt><dd>Prof. Ezat Keshavarzi</dd></div>
-<div><dt>Methods and tools</dt><dd>Classical DFT, Kernel Ridge Regression, MATLAB, Python, HPC (SLURM)</dd></div>
+<div><dt>Methods and tools</dt><dd>Statistical physics (classical DFT), Kernel Ridge Regression, MATLAB, Python, HPC (SLURM)</dd></div>
 <div><dt>Based in</dt><dd>Isfahan, Iran</dd></div>
 </dl>
 </div>
@@ -142,7 +144,7 @@ button.seg{border:1px solid #35506a;border-radius:999px}
 <section class="sec alt" id="skills"><div class="wrap">
 <h2>Technical skills</h2>
 <div class="tiles">
-<div class="tile"><h3>Classical density functional theory</h3><p>Advanced-level application of the Solvent Primitive Model (SPM); hard-sphere part with MFMT, electrostatic mean-field and correlation terms, and self-consistent iteration with density mixing.</p></div>
+<div class="tile"><h3>Statistical physics: classical density functional theory</h3><p>Advanced-level application of the Solvent Primitive Model (SPM); hard-sphere part with MFMT, electrostatic mean-field and correlation terms, and self-consistent iteration with density mixing.</p></div>
 <div class="tile"><h3>Programming and computing</h3><p>MATLAB (advanced, custom DFT); Python (intermediate, moving core DFT work to Python); Unix/Linux; running and managing jobs on the university HPC cluster via SLURM; analysis and publication-quality visualization of DFT results.</p></div>
 <div class="tile"><h3>Machine learning and data analysis</h3><p>Coursework in machine learning; self-initiated Kernel Ridge Regression model predicting Donnan and zeta potentials of drug-delivery liposomes, trained on my own classical DFT data.</p></div>
 <div class="tile"><h3>Quantum chemistry</h3><p>Gaussian 16; DFT functionals (B3LYP, CAM-B3LYP) and time-dependent DFT (TDDFT) for excited-state chemistry, from coursework complementing my classical-DFT research.</p></div>
@@ -155,9 +157,13 @@ button.seg{border:1px solid #35506a;border-radius:999px}
 <div class="sys-text">
 <p>A liposome with a charged lipid bilayer, a nanoparticle in its core, and an electrolyte on both sides. The code treats three regions (I: the aqueous core, II: the membrane, III: the outer solution) with different dielectric constants ε₁, ε₂ and ε₃, and solves for the ion density profiles and the electric potential.</p>
 <p>From these I calculate the zeta, Donnan, diffuse and membrane potentials, the ion selectivity and the EDL charge.</p>
-<div class="ctrl"><span>Membrane charge</span><div class="seg" role="group" aria-label="Membrane charge"><button type="button" data-ch="-1" aria-pressed="true">Negative</button><button type="button" data-ch="0" aria-pressed="false">Neutral</button><button type="button" data-ch="1" aria-pressed="false">Positive</button></div><button type="button" class="seg tg" id="labtg" aria-pressed="false">Show labels</button></div>
-<ul class="leg"><li><i style="--a:#d8ffd0;--b:#3ec45a;--c:#0f6a2c"></i>Na⁺</li><li><i style="--a:#fff3a0;--b:#d9b21a;--c:#7a5a00"></i>K⁺</li><li><i style="--a:#d6d8ff;--b:#6a6af0;--c:#2a2aa0"></i>Cl⁻</li><li><i style="--a:#ffe0d2;--b:#ee8a6a;--c:#a8472a"></i>Phospholipid</li><li><i style="--a:#ffd0c4;--b:#e8402e;--c:#6e0c0c"></i>Nanoparticle</li><li><i style="--a:#fff;--b:#bff3f7;--c:#6cc6d3"></i>Water</li></ul>
-<p class="note">Schematic animation of the modeled system, not simulation output. Counterions gather at a charged surface and co-ions stay away, which is what the density profiles describe.</p>
+<p>Pick the membrane charge and the size and charge of the nanoparticle to see where the NP sits in my results (intestinal medium).</p>
+<div class="ctrl"><span>Membrane charge</span><div class="seg" role="group" aria-label="Membrane charge"><button type="button" data-ch="-1" aria-pressed="true">−0.1</button><button type="button" data-ch="0" aria-pressed="false">0</button><button type="button" data-ch="1" aria-pressed="false">+0.1</button></div></div>
+<div class="ctrl"><span>NP diameter</span><div class="seg" role="group" aria-label="Nanoparticle diameter"><button type="button" data-nd="2" aria-pressed="false">2 nm</button><button type="button" data-nd="0.3" aria-pressed="true">0.3 nm</button></div></div>
+<div class="ctrl"><span>NP charge</span><div class="seg" role="group" aria-label="Nanoparticle charge"><button type="button" data-nq="-2" aria-pressed="true">−2</button><button type="button" data-nq="0" aria-pressed="false">0</button><button type="button" data-nq="2" aria-pressed="false">+2</button></div><button type="button" class="seg tg" id="labtg" aria-pressed="false">Show labels</button></div>
+<p class="npstate" id="npstate" aria-live="polite"></p>
+<ul class="leg"><li><i style="--a:#ffc2dc;--b:#ff4f97;--c:#8c0f45"></i>Na⁺</li><li><i style="--a:#fff0d6;--b:#ffa53a;--c:#8a4a00"></i>K⁺</li><li><i style="--a:#f2ffc0;--b:#b7dc2a;--c:#4d6a05"></i>Cl⁻</li><li><i id="legHead" style="--a:#d9ecff;--b:#2f86e8;--c:#0d3a78"></i>Lipid head (colour = membrane charge)</li><li><i style="--a:#f3e6ff;--b:#a35cff;--c:#3d1190"></i>Nanoparticle</li><li><i style="--a:#ffffff;--b:#d6fbff;--c:#8fd8e2"></i>Water</li></ul>
+<p class="note">Schematic, not to scale and not simulation output. The nanoparticle positions follow my classical DFT results; the colour of the lipid heads shows the membrane charge (blue: negative, grey: neutral, red: positive), and + or − on the nanoparticle shows its charge. Counter-ions gather at a charged surface and co-ions stay away, which is what the density profiles describe.</p>
 </div></div></div></section>
 
 <section class="sec alt" id="workflow"><div class="wrap">
@@ -200,7 +206,7 @@ button.seg{border:1px solid #35506a;border-radius:999px}
 <ul>
 <li>Physical Chemistry I &amp; II and quantum chemistry (lecture): ran recitation sessions and problem-solving workshops, graded exams and assignments, and gave individual consultations on theoretical concepts and computational applications.</li>
 <li>Physical Chemistry Laboratory I &amp; II: developed and supervised experimental protocols and student experiments, and evaluated laboratory reports and data analysis.</li>
-<li>Currently teaching two BSc and two MSc students how to run the group’s DFT codes and interpret the results, at the request of my supervisor, Prof. Keshavarzi.</li></ul></div></div>
+<li>Currently teaching two BSc and two MSc students how to run the group’s classical DFT codes and interpret the results, at the request of my supervisor, Prof. Keshavarzi.</li></ul></div></div>
 <div class="row"><div class="when">IPhO 2024</div><div><h3>Volunteer, 54th International Physics Olympiad</h3><p class="org">Isfahan</p><p>Supported international delegations (about 200 students from over 40 countries) during cultural and excursion programs.</p></div></div>
 <div class="row"><div class="when">Student society</div><div><h3>Member, Central Scientific Association, IUT</h3><p>Participated in the national “Harekat” festival for university scientific associations.</p></div></div>
 <div class="row"><div class="when">Languages</div><div><p><b>English:</b> proficient; all academic work, including manuscript preparation, conducted in English.<br><b>Persian:</b> native speaker.</p></div></div>
@@ -252,26 +258,44 @@ var z=d.querySelector(".zoom");z.addEventListener("click",function(){var o=d.cre
 (function(){
 var cv=document.getElementById("lipo");if(!cv||!cv.getContext)return;
 var c=cv.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2),W=0,Sc=1,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var Ro=1,Ri=.66,Rn=.2,TL=.17,ay=.6,ax=-.32,spin=rm?0:.0034,charge=-1,lab=false,vis=true,drag=false,lx=0,ly=0,on=false,tm=0;
-function spr(a,b,d){var s=document.createElement("canvas");s.width=s.height=64;var g=s.getContext("2d"),r=g.createRadialGradient(24,22,2,32,32,32);r.addColorStop(0,a);r.addColorStop(.55,b);r.addColorStop(1,d);g.fillStyle=r;g.beginPath();g.arc(32,32,31,0,6.283);g.fill();return s}
-var SP=[spr("#d8ffd0","#3ec45a","#0f6a2c"),spr("#fff3a0","#d9b21a","#7a5a00"),spr("#d6d8ff","#6a6af0","#2a2aa0"),spr("#fff","#bff3f7","#6cc6d3")],NP=spr("#ffd0c4","#e8402e","#6e0c0c"),HT={"-1":["#ffd3e6","#e0508c","#8a1f55"],"0":["#ffe0d2","#ee8a6a","#a8472a"],"1":["#fff0c0","#f0b43a","#9a6a08"]},HS;
-function heads(){var h=HT[charge];HS=spr(h[0],h[1],h[2])}heads();
-var IR=[.03,.048,.058,.018],Q=[0,0,0,0];
+var Ro=1,Ri=.66,TL=.17,ay=.6,ax=-.32,spin=rm?0:.0034,lab=false,drag=false,lx=0,ly=0,on=false,tm=0;
+/* state: membrane charge sign (-1,0,1), NP charge (-2,0,2), NP diameter in nm (2 or 0.3) */
+var mem=-1,npq=-2,npd=0.3;
+function spr(a,b,d,rim){var s=document.createElement("canvas");s.width=s.height=96;var g=s.getContext("2d"),r=g.createRadialGradient(36,33,3,48,48,47);r.addColorStop(0,a);r.addColorStop(.5,b);r.addColorStop(1,d);g.fillStyle=r;g.beginPath();g.arc(48,48,46,0,6.283);g.fill();var h=g.createRadialGradient(34,30,0,34,30,18);h.addColorStop(0,"rgba(255,255,255,.75)");h.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=h;g.beginPath();g.arc(34,30,18,0,6.283);g.fill();if(rim){g.strokeStyle=rim;g.lineWidth=3;g.beginPath();g.arc(48,48,45,0,6.283);g.stroke()}return s}
+/* colours follow the paper figure: Na+ magenta, K+ amber, Cl- olive green, water cyan, NP purple, red-brown heads */
+var SP=[spr("#ffc2dc","#ff4f97","#8c0f45"),spr("#fff0d6","#ffa53a","#8a4a00"),spr("#f2ffc0","#b7dc2a","#4d6a05"),spr("#ffffff","#d6fbff","#8fd8e2")],NPS=spr("#f3e6ff","#a35cff","#3d1190");
+var HC={"-1":["#d9ecff","#2f86e8","#0d3a78"],"0":["#f4f5f7","#aab3bd","#4b5560"],"1":["#ffd9d2","#e2412f","#6e120a"]},HSP={};for(var hk in HC)HSP[hk]=spr(HC[hk][0],HC[hk][1],HC[hk][2]);
+var hFrom="-1",hTo="-1",hT=1;
+var IR=[.03,.048,.058,.018];
 /* lipids */
 var L=[];
-function fib(n,r,o){for(var i=0;i<n;i++){var y=1-2*(i+.5)/n,q=Math.sqrt(1-y*y),th=i*2.399963,x=Math.cos(th)*q,z=Math.sin(th)*q;x+=(Math.random()-.5)*.02;y+=(Math.random()-.5)*.02;z+=(Math.random()-.5)*.02;var m=Math.hypot(x,y,z);x/=m;y/=m;z/=m;var tx=-z,tz=x,tn=Math.hypot(tx,tz)||1;L.push({x:x,y:y,z:z,r:r,o:o,tx:tx/tn,tz:tz/tn,ph:Math.random()*6.28})}}
+function fib(n,r,o){for(var i=0;i<n;i++){var y=1-2*(i+.5)/n,q=Math.sqrt(1-y*y),th=i*2.399963,x=Math.cos(th)*q,z=Math.sin(th)*q;x+=(Math.random()-.5)*.02;y+=(Math.random()-.5)*.02;z+=(Math.random()-.5)*.02;var m=Math.hypot(x,y,z);x/=m;y/=m;z/=m;var tx=-z,tz=x,tn=Math.hypot(tx,tz)||1;L.push({x:x,y:y,z:z,r:r,o:o,tx:tx/tn,tz:tz/tn,ph:Math.random()*6.28,mk:(i%7===0)})}}
 fib(880,Ro,1);fib(384,Ri,0);
-/* ions */
-var P=[],NPp={x:0,y:0,z:0,vx:0,vy:0,vz:0};cv.__np=NPp;
+/* ions: intestinal medium, NaCl 0.24 M and KCl 0.015 M (Na+ : K+ about 16 : 1) */
+var P=[],WD=(function(){var x=-.55,y=.6,z=-.4,m=Math.hypot(x,y,z);return[x/m,y/m,z/m]})();
+function Rn(){return npd===2?.2:.065}
+function target(){var co=(npd===0.3&&mem!==0&&npq!==0&&(npq>0?1:-1)===mem);if(co)return[0,0,0];var rw=Ri-.065-Rn();return[WD[0]*rw,WD[1]*rw,WD[2]*rw]}
+var T0=target(),N={x:T0[0],y:T0[1],z:T0[2],vx:0,vy:0,vz:0};
 function rnd(){var u=Math.random()*2-1,t=Math.random()*6.283,q=Math.sqrt(1-u*u);return[q*Math.cos(t),u,q*Math.sin(t)]}
 function mk(type,inside){var r1=inside?.02:Ro+.06,r2=inside?Ri-.05:1.55,r=Math.cbrt(Math.random()*(r2*r2*r2-r1*r1*r1)+r1*r1*r1),d=rnd();P.push({x:d[0]*r,y:d[1]*r,z:d[2]*r,vx:0,vy:0,vz:0,t:type,i:inside,q:type===2?-1:(type===3?0:1),r1:r1,r2:r2})}
 function add(n,t,i){for(var k=0;k<n;k++)mk(t,i)}
-add(10,0,1);add(5,1,1);add(15,2,1);add(70,3,1);add(52,0,0);add(30,1,0);add(82,2,0);add(420,3,0);
-function step(){var N=NPp;N.vx=(N.vx+(Math.random()-.5)*.0024)*.99;N.vy=(N.vy+(Math.random()-.5)*.0024)*.99;N.vz=(N.vz+(Math.random()-.5)*.0024)*.99;N.x+=N.vx;N.y+=N.vy;N.z+=N.vz;var nr=Math.hypot(N.x,N.y,N.z),lim=.3;if(nr>lim){var ux=N.x/nr,uy=N.y/nr,uz=N.z/nr;N.x=ux*lim;N.y=uy*lim;N.z=uz*lim;var vd=N.vx*ux+N.vy*uy+N.vz*uz;N.vx-=2*vd*ux;N.vy-=2*vd*uy;N.vz-=2*vd*uz}
-for(var k=0;k<P.length;k++){var p=P[k];p.vx=(p.vx+(Math.random()-.5)*.0036)*.985;p.vy=(p.vy+(Math.random()-.5)*.0036)*.985;p.vz=(p.vz+(Math.random()-.5)*.0036)*.985;var r=Math.hypot(p.x,p.y,p.z)||1e-6,nx=p.x/r,ny=p.y/r,nz=p.z/r;
- if(p.q&&charge){var g=p.i?Math.exp(-((Ri-.05)-r)/.12):Math.exp(-(r-(Ro+.06))/.12),f=(p.i?-1:1)*p.q*charge*.0003*g;p.vx+=nx*f;p.vy+=ny*f;p.vz+=nz*f}
- p.x+=p.vx;p.y+=p.vy;p.z+=p.vz;if(p.i){var dx=p.x-N.x,dy=p.y-N.y,dz=p.z-N.z,dd=Math.hypot(dx,dy,dz)||1e-6,mn=Rn+IR[p.t]+.015;if(dd<mn){p.x=N.x+dx/dd*mn;p.y=N.y+dy/dd*mn;p.z=N.z+dz/dd*mn;var vv=(p.vx*dx+p.vy*dy+p.vz*dz)/dd;if(vv<0){p.vx-=2*vv*dx/dd;p.vy-=2*vv*dy/dd;p.vz-=2*vv*dz/dd}}}r=Math.hypot(p.x,p.y,p.z)||1e-6;
- if(r>p.r2||r<p.r1){var rr=r>p.r2?p.r2:p.r1;nx=p.x/r;ny=p.y/r;nz=p.z/r;p.x=nx*rr;p.y=ny*rr;p.z=nz*rr;var vn=p.vx*nx+p.vy*ny+p.vz*nz;p.vx-=2*vn*nx;p.vy-=2*vn*ny;p.vz-=2*vn*nz}}}
+add(14,0,1);add(1,1,1);add(15,2,1);add(70,3,1);add(77,0,0);add(5,1,0);add(82,2,0);add(420,3,0);
+function step(){
+ var T=target(),rn=Rn();
+ if(rm){N.x=T[0];N.y=T[1];N.z=T[2]}else{
+ N.vx=(N.vx+(T[0]-N.x)*.012+(Math.random()-.5)*.0012)*.86;N.vy=(N.vy+(T[1]-N.y)*.012+(Math.random()-.5)*.0012)*.86;N.vz=(N.vz+(T[2]-N.z)*.012+(Math.random()-.5)*.0012)*.86;
+ N.x+=N.vx;N.y+=N.vy;N.z+=N.vz;var nr=Math.hypot(N.x,N.y,N.z),lim=Ri-.06-rn;if(nr>lim){N.x*=lim/nr;N.y*=lim/nr;N.z*=lim/nr}}
+ for(var k=0;k<P.length;k++){var p=P[k];p.vx=(p.vx+(Math.random()-.5)*.0036)*.985;p.vy=(p.vy+(Math.random()-.5)*.0036)*.985;p.vz=(p.vz+(Math.random()-.5)*.0036)*.985;var r=Math.hypot(p.x,p.y,p.z)||1e-6,nx=p.x/r,ny=p.y/r,nz=p.z/r;
+  /* counter-ions gather at a charged membrane, co-ions stay away */
+  if(p.q&&mem){var g=p.i?Math.exp(-((Ri-.05)-r)/.12):Math.exp(-(r-(Ro+.06))/.12),f=(p.i?-1:1)*p.q*mem*.0003*g;p.vx+=nx*f;p.vy+=ny*f;p.vz+=nz*f}
+  if(p.i){var dx=p.x-N.x,dy=p.y-N.y,dz=p.z-N.z,dd=Math.hypot(dx,dy,dz)||1e-6;
+   /* ions near a charged NP */
+   if(p.q&&npq){var gn=Math.exp(-(dd-rn)/.08),fn=p.q*(npq>0?1:-1)*.00022*gn;p.vx+=dx/dd*fn;p.vy+=dy/dd*fn;p.vz+=dz/dd*fn}
+   p.x+=p.vx;p.y+=p.vy;p.z+=p.vz;dx=p.x-N.x;dy=p.y-N.y;dz=p.z-N.z;dd=Math.hypot(dx,dy,dz)||1e-6;var mn=rn+IR[p.t]+.012;
+   if(dd<mn){p.x=N.x+dx/dd*mn;p.y=N.y+dy/dd*mn;p.z=N.z+dz/dd*mn;var vv=(p.vx*dx+p.vy*dy+p.vz*dz)/dd;if(vv<0){p.vx-=2*vv*dx/dd;p.vy-=2*vv*dy/dd;p.vz-=2*vv*dz/dd}}}
+  else{p.x+=p.vx;p.y+=p.vy;p.z+=p.vz}
+  r=Math.hypot(p.x,p.y,p.z)||1e-6;
+  if(r>p.r2||r<p.r1){var rr=r>p.r2?p.r2:p.r1;nx=p.x/r;ny=p.y/r;nz=p.z/r;p.x=nx*rr;p.y=ny*rr;p.z=nz*rr;var vn=p.vx*nx+p.vy*ny+p.vz*nz;p.vx-=2*vn*nx;p.vy-=2*vn*ny;p.vz-=2*vn*nz}}}
 /* drawing */
 var ca,sa,cb,sb,rx,ry,rz,cx,pool=[],cnt=0;
 function Rt(x,y,z){var x1=x*ca+z*sa,z1=-x*sa+z*ca;rx=x1;ry=y*cb-z1*sb;rz=y*sb+z1*cb}
@@ -279,18 +303,23 @@ function item(){var o=pool[cnt++];if(!o){o=pool[cnt-1]={}}return o}
 function size(){var w=cv.clientWidth;if(!w)return;W=w;cx=w/2;cv.width=Math.round(w*dpr);cv.height=Math.round(w*dpr);c.setTransform(dpr,0,0,dpr,0,0);Sc=w*.31}
 function sub(t,s,x,y){c.font="700 15px 'Public Sans',sans-serif";var w=c.measureText(t).width;c.strokeText(t,x,y);c.fillText(t,x,y);c.font="700 11px 'Public Sans',sans-serif";c.strokeText(s,x+w+1,y+4);c.fillText(s,x+w+1,y+4)}
 function arrow(x1,y1,x2,y2,col){c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();var a=Math.atan2(y2-y1,x2-x1);c.fillStyle=col;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-9*Math.cos(a-.4),y2-9*Math.sin(a-.4));c.lineTo(x2-9*Math.cos(a+.4),y2-9*Math.sin(a+.4));c.closePath();c.fill()}
+function sign(x,y,s,sz,col){c.strokeStyle=col;c.lineCap="round";c.lineWidth=Math.max(1.2,sz*.22);c.beginPath();c.moveTo(x-sz/2,y);c.lineTo(x+sz/2,y);if(s>0){c.moveTo(x,y-sz/2);c.lineTo(x,y+sz/2)}c.stroke()}
 function draw(){
  if(!W)return;ca=Math.cos(ay);sa=Math.sin(ay);cb=Math.cos(ax);sb=Math.sin(ax);cnt=0;c.clearRect(0,0,W,W);
  var cutR=Sc*1.03;
  for(var i=0;i<L.length;i++){var l=L[i];Rt(l.x,l.y,l.z);var ux=rx,uy=ry,uz=rz;Rt(l.tx,0,l.tz);var tx=rx,ty=ry,tz=rz,hr=l.r,hz=uz*hr,pp=1/(1-.1*hz),sx=cx+ux*hr*Sc*pp,sy=cx-uy*hr*Sc*pp;
   var fv=Math.max(0,Math.min(1,(.07-hz)/.12))*Math.max(0,Math.min(1,(hz+.42)/.14));if(fv<.03)continue;
-  var r2=hr+(l.o?-TL:TL),sw=Math.sin(tm*.012+l.ph)*.005,o=item();o.z=hz;o.k=0;o.a=sx;o.b=sy;o.s=HS;o.r=.058*Sc*pp;o.al=Math.max(.4,Math.min(1,.72+hz*.3))*fv;
+  var r2=hr+(l.o?-TL:TL),sw=Math.sin(tm*.012+l.ph)*.005,o=item();o.z=hz;o.k=0;o.a=sx;o.b=sy;o.s=HSP[hTo];o.s0=HSP[hFrom];o.r=.058*Sc*pp;o.al=Math.max(.4,Math.min(1,.72+hz*.3))*fv;o.m=0;
   o.x1=cx+(ux*r2+tx*(.035+sw))*Sc*pp;o.y1=cx-(uy*r2+ty*(.035+sw))*Sc*pp;o.x2=cx+(ux*r2-tx*(.035-sw))*Sc*pp;o.y2=cx-(uy*r2-ty*(.035-sw))*Sc*pp}
- for(var k=0;k<P.length;k++){var p=P[k];Rt(p.x,p.y,p.z);var z=rz,q=1/(1-.1*z),x=cx+rx*Sc*q,y=cx-ry*Sc*q;if(z>.04&&Math.hypot(x-cx,y-cx)<cutR)continue;var o2=item();o2.z=z;o2.k=1;o2.a=x;o2.b=y;o2.s=SP[p.t];o2.r=IR[p.t]*Sc*q;o2.al=p.t===3?.55:Math.max(.45,Math.min(1,.75+z*.3))}
- Rt(NPp.x,NPp.y,NPp.z);var nz=rz,nq=1/(1-.1*nz),n=item();n.z=nz;n.k=1;n.a=cx+rx*Sc*nq;n.b=cx-ry*Sc*nq;n.s=NP;n.r=Rn*Sc*nq;n.al=1;
+ for(var k=0;k<P.length;k++){var p=P[k];Rt(p.x,p.y,p.z);var z=rz,q=1/(1-.1*z),x=cx+rx*Sc*q,y=cx-ry*Sc*q;if(z>.04&&Math.hypot(x-cx,y-cx)<cutR)continue;var o2=item();o2.z=z;o2.k=1;o2.a=x;o2.b=y;o2.s=SP[p.t];o2.r=IR[p.t]*Sc*q;o2.al=p.t===3?.38:Math.max(.45,Math.min(1,.75+z*.3));o2.m=0;o2.s0=null}
+ Rt(N.x,N.y,N.z);var nz=rz,nq=1/(1-.1*nz),n=item();n.z=nz;n.k=2;n.a=cx+rx*Sc*nq;n.b=cx-ry*Sc*nq;n.s=NPS;n.r=Rn()*Sc*nq;n.al=1;n.m=0;n.s0=null;
  var arr=pool.slice(0,cnt).sort(function(a,b){return a.z-b.z});
- c.strokeStyle="rgba(236,178,62,.85)";c.lineWidth=1.2;
- for(var j=0;j<arr.length;j++){var q2=arr[j];c.globalAlpha=q2.al;if(q2.k===0){c.beginPath();c.moveTo(q2.a,q2.b);c.lineTo(q2.x1,q2.y1);c.moveTo(q2.a,q2.b);c.lineTo(q2.x2,q2.y2);c.stroke()}c.drawImage(q2.s,q2.a-q2.r,q2.b-q2.r,q2.r*2,q2.r*2)}
+ c.lineWidth=1.2;
+ for(var j=0;j<arr.length;j++){var q2=arr[j];c.globalAlpha=q2.al;
+  if(q2.k===0){c.strokeStyle="rgba(240,190,80,.75)";c.lineWidth=1.1;c.beginPath();c.moveTo(q2.a,q2.b);c.lineTo(q2.x1,q2.y1);c.moveTo(q2.a,q2.b);c.lineTo(q2.x2,q2.y2);c.stroke();
+   if(hT<1&&q2.s0){var ga=c.globalAlpha;c.globalAlpha=ga*(1-hT);c.drawImage(q2.s0,q2.a-q2.r,q2.b-q2.r,q2.r*2,q2.r*2);c.globalAlpha=ga*hT}}
+  c.drawImage(q2.s,q2.a-q2.r,q2.b-q2.r,q2.r*2,q2.r*2);
+  if(q2.k===2){c.globalAlpha=1;if(npq)sign(q2.a,q2.b,npq,Math.max(7,q2.r*.9),"#fff")}}
  c.globalAlpha=1;
  if(lab){c.lineJoin="round";c.lineWidth=3;c.strokeStyle="rgba(3,10,18,.85)";c.fillStyle="#fff";var red="#ff5a3d";
   var a1=1.05,a2=.62,a3=-.5;
@@ -301,16 +330,26 @@ function draw(){
   var T=[["ε₁",-.42,.1],["ε₂",-.83,.1],["ε₃",-1.25,.1],["I",.02,.44],["II",.02,.86],["III",.02,1.3]];
   T.forEach(function(t){c.font="700 16px 'Public Sans',sans-serif";c.strokeText(t[0],cx+t[1]*Sc,cx+t[2]*Sc);c.fillText(t[0],cx+t[1]*Sc,cx+t[2]*Sc)})}
 }
-function loop(){if(!on)return;if(!rm){step();ay+=spin;tm++}draw();requestAnimationFrame(loop)}
-function go(){if(on||rm){draw();return}on=true;requestAnimationFrame(loop)}
-size();draw();
+/* explanation of the current case, from the cDFT results */
+var st=document.getElementById("npstate");
+function explain(){if(!st)return;var co=(npd===0.3&&mem!==0&&npq!==0&&(npq>0?1:-1)===mem),t;
+ if(npd===2)t="<b>2 nm NP: at the inner wall.</b> It displaces water from the inner wall, whatever its own charge and the membrane charge.";
+ else if(co)t="<b>0.3 nm NP, same sign as the membrane (co-ion): in the centre.</b> The charged membrane pushes it away from the wall.";
+ else if(mem===0)t="<b>0.3 nm NP in a neutral liposome: at the inner wall.</b>";
+ else if(npq===0)t="<b>Neutral 0.3 nm NP: at the inner wall.</b>";
+ else t="<b>0.3 nm NP, opposite sign to the membrane (counter-ion): at the inner wall.</b> The charged membrane attracts it.";
+ st.innerHTML=t}
+function loop(){if(!on)return;step();if(!rm){ay+=spin;tm++}if(hT<1)hT=Math.min(1,hT+.04);draw();requestAnimationFrame(loop)}
+function go(){if(rm){step();draw();return}if(on)return;on=true;requestAnimationFrame(loop)}
+size();draw();explain();
 addEventListener("resize",function(){size();draw()});
 cv.addEventListener("pointerdown",function(e){drag=true;lx=e.clientX;ly=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener("pointermove",function(e){if(!drag)return;ay+=(e.clientX-lx)*.01;if(e.pointerType==="mouse")ax=Math.max(-1.2,Math.min(1.2,ax+(e.clientY-ly)*.008));lx=e.clientX;ly=e.clientY;if(rm)draw()});
 ["pointerup","pointercancel"].forEach(function(n){cv.addEventListener(n,function(){drag=false})});
-[].forEach.call(document.querySelectorAll(".seg [data-ch]"),function(b){b.addEventListener("click",function(){charge=+b.getAttribute("data-ch");heads();[].forEach.call(document.querySelectorAll(".seg [data-ch]"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});if(rm)draw()})});
+function group(attr,set){var bs=document.querySelectorAll(".seg ["+attr+"]");[].forEach.call(bs,function(b){b.addEventListener("click",function(){set(+b.getAttribute(attr));[].forEach.call(bs,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});explain();if(rm){step();draw()}})})}
+group("data-ch",function(v){if(String(v)!==hTo){hFrom=hTo;hTo=String(v);hT=rm?1:0}mem=v;var lh=document.getElementById("legHead");if(lh){var h=HC[hTo];lh.style.setProperty("--a",h[0]);lh.style.setProperty("--b",h[1]);lh.style.setProperty("--c",h[2])}});group("data-nq",function(v){npq=v});group("data-nd",function(v){npd=v});
 var tg=document.getElementById("labtg");tg.addEventListener("click",function(){lab=!lab;tg.setAttribute("aria-pressed",lab?"true":"false");tg.textContent=lab?"Hide labels":"Show labels";draw()});
-if("IntersectionObserver" in window)new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!rm){on=false;go()}else draw()}else on=false},{threshold:.1}).observe(cv);else go();
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!rm){on=false;go()}else{step();draw()}}else on=false},{threshold:.1}).observe(cv);else go();
 })();
 </script>
 <script>
