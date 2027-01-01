@@ -111,13 +111,19 @@ button.seg{border:1px solid #35506a;border-radius:999px}
 .leg i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--a),var(--b) 55%,var(--c))}
 @media(max-width:860px){.sys{grid-template-columns:1fr;gap:28px}.leg{grid-template-columns:repeat(2,auto)}}
 @media(max-width:860px){.top nav a{padding:8px 9px;font-size:.84rem}}
+.mdfigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px;align-items:start}
+.mdfigs figure{margin:0;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);padding:14px}
+.mdfigs a{display:block;background:#fff;border-radius:4px}.mdfigs img{display:block;width:100%;height:auto;border-radius:4px}
+.mdfigs figcaption{color:var(--muted);font-size:.9rem;margin-top:10px;line-height:1.5}
+.prog{font:600 .75rem/1 "Public Sans",sans-serif;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+@media(max-width:860px){.mdfigs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="pbar"></div>
 <header class="top"><div class="bar">
 <a class="mark" href="#top">Razieh <b>Taheri</b> Afarani</a>
-<nav><a href="#education">Education</a><a href="#skills">Skills</a><a href="#system">System</a><a href="#workflow">Workflow</a><a href="#research">Research</a><a href="#industry">Lab &amp; industry</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#referees">Referees</a></nav>
+<nav><a href="#education">Education</a><a href="#skills">Skills</a><a href="#system">System</a><a href="#workflow">Workflow</a><a href="#research">Research</a><a href="#md-project">MD project</a><a href="#industry">Lab &amp; industry</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#referees">Referees</a></nav>
 </div></header>
 
 <section class="hero" id="top">
@@ -129,7 +135,7 @@ button.seg{border:1px solid #35506a;border-radius:999px}
 <dl class="facts">
 <div><dt>Degree</dt><dd>MSc Physical Chemistry, Isfahan University of Technology</dd></div>
 <div><dt>Advisor</dt><dd>Prof. Ezat Keshavarzi</dd></div>
-<div><dt>Methods and tools</dt><dd>Statistical physics (classical DFT), Kernel Ridge Regression, MATLAB, Python, HPC (SLURM), GROMACS (learning)</dd></div>
+<div><dt>Methods and tools</dt><dd>Statistical physics (classical DFT), molecular dynamics (GROMACS, Martini 3, PLUMED), MATLAB, Python, HPC (Slurm)</dd></div>
 <div><dt>Based in</dt><dd>Isfahan, Iran</dd></div>
 </dl>
 </div>
@@ -146,9 +152,9 @@ button.seg{border:1px solid #35506a;border-radius:999px}
 <h2>Technical skills</h2>
 <div class="tiles">
 <div class="tile"><h3>Statistical physics: classical density functional theory</h3><p>Advanced-level application of the Solvent Primitive Model (SPM); hard-sphere part with MFMT, electrostatic mean-field and correlation terms, and self-consistent iteration with density mixing.</p></div>
-<div class="tile"><h3>Programming and computing</h3><p>MATLAB (advanced, custom DFT); Python (intermediate, moving core DFT work to Python); Unix/Linux; running and managing jobs on the university HPC cluster via SLURM; analysis and publication-quality visualization of DFT results.</p></div>
+<div class="tile"><h3>Molecular dynamics</h3><p>GROMACS with Martini 3 (coarse-grained) and CHARMM36 (all-atom); umbrella sampling with PLUMED and WHAM; building liposomes with TS2CG; analysis in Python with MDAnalysis.</p></div>
+<div class="tile"><h3>Programming and computing</h3><p>MATLAB (advanced, custom DFT); Python (intermediate, moving core DFT work to Python); Unix/Linux; running and managing jobs on the university HPC cluster via Slurm; analysis and publication-quality visualization of DFT results. Quantum chemistry: Gaussian (BSc coursework).</p></div>
 <div class="tile"><h3>Machine learning and data analysis</h3><p>Coursework in machine learning; self-initiated tests of Kernel Ridge Regression on my own classical DFT data, as a first step toward predicting the Donnan and zeta potentials of drug-delivery liposomes.</p></div>
-<div class="tile"><h3>Quantum chemistry</h3><p>Gaussian (BSc coursework).</p></div>
 </div></div></section>
 
 <section class="sec dark" id="system"><div class="wrap">
@@ -184,17 +190,37 @@ button.seg{border:1px solid #35506a;border-radius:999px}
 <li>Anionic liposomes had the largest zeta-potential magnitude, suggesting higher colloidal stability, especially at lower ionic strength, and cationic liposomes were the most ion-selective. In neutral liposomes the nanoparticle charge alone set the sign of the transmembrane potential; in charged liposomes it shifted the potential without reversing its sign, while the zeta potential changed by at most 0.2&nbsp;mV.</li>
 <li>Compared cDFT predictions with published electrokinetic data to assess the consistency of the predicted charge-selectivity mechanisms and ion-distribution trends.</li>
 <li>Tested Kernel Ridge Regression (KRR) on my own cDFT data as a first step toward predicting potentials.</li>
-<li>Currently learning molecular dynamics by running GROMACS simulations of the liposome system from my thesis (in progress).</li></ul></div></div>
+<li>Running coarse-grained molecular dynamics (GROMACS, Martini 3) of the same liposome system to test my cDFT predictions independently; see <a href="#md-project">MD project</a>.</li></ul></div></div>
 <div class="row"><div class="when">Apr to Oct 2022</div><div><h3>BSc research project</h3><p class="org">Isfahan University of Technology</p><p>Studied supercapacitor types and their charge-storage mechanisms, with a focus on the relationship between electrode properties and electrochemical performance.</p></div></div>
 </div></section>
 
-<section class="sec alt" id="industry"><div class="wrap">
+<section class="sec alt" id="md-project"><div class="wrap">
+<h2>MD project: ions in a liposome with a trapped nanoparticle</h2>
+<div class="row"><div class="when">Nov 2026 to present</div><div><h3>Coarse-grained MD of the liposome system from my cDFT work</h3><p class="org">Independent project · GROMACS 2023, Martini 3, PLUMED, MDAnalysis · HPC cluster (Slurm)</p>
+<ul>
+<li>Built and equilibrated a Martini 3 POPC liposome (about 4,000 lipids, 0.15 M NaCl, about 3.8 × 10<sup>5</sup> particles) with transient pores, using TS2CG.</li>
+<li>Free-energy barrier for Na⁺ crossing a Martini 3 POPC bilayer: <b>85.4 ± 1.4 kJ/mol</b> (about 34 kT), from umbrella sampling with 39 windows and WHAM. The two halves of the data and umbrella integration agree within 1 kJ/mol.</li>
+<li>Electrostatics: with reaction-field electrostatics the liposome lumen showed a spurious Cl⁻ excess of about 18% (ratio 1.18 ± 0.03). Under PME this excess is reduced; a 30 ns PME run to confirm equilibration is under way.<span class="prog">In progress</span></li>
+<li>Designed a coarse-grained charged nanoparticle (charge −2, 0 or +2) whose water and Na⁺ contact distances are within 5% of my cDFT values (water 1.19 vs 1.15 nm, Na⁺ 1.17 vs 1.13 nm).</li>
+<li>Next: comparison of MD and cDFT ion density profiles, and of where the nanoparticle sits, in neutral, anionic and cationic liposomes.<span class="prog">In progress</span></li>
+</ul>
+<p class="cap">Simulation inputs and analysis code are available on request.</p></div></div>
+<div class="mdfigs">
+<figure><a href="md_slices.webp" target="_blank" rel="noopener"><img src="md_slices.webp" alt="Cross-sections of the liposome showing the phosphate beads of the outer (red) and inner (blue) leaflets" loading="lazy" width="1080" height="1080"></a><figcaption>The Martini 3 POPC liposome: phosphate beads of the outer (red) and inner (blue) leaflets in two cross-sections.</figcaption></figure>
+<figure><a href="md_pmf.webp" target="_blank" rel="noopener"><img src="md_pmf.webp" alt="Free-energy profile of Na+ across a POPC bilayer, peaking at about 34 kT at the bilayer centre" loading="lazy" width="960" height="720"></a><figcaption>Free-energy profile of Na⁺ across a Martini 3 POPC bilayer (symmetrized, bulk set to zero).</figcaption></figure>
+<figure><a href="md_wham.webp" target="_blank" rel="noopener"><img src="md_wham.webp" alt="Umbrella window histograms, WHAM free-energy profile with bootstrap error and convergence checks, and relative density" loading="lazy" width="1050" height="1350"></a><figcaption>Convergence checks: overlap of the 39 umbrella windows, WHAM with bootstrap error, the two data halves and umbrella integration.</figcaption></figure>
+<figure><a href="md_gr.webp" target="_blank" rel="noopener"><img src="md_gr.webp" alt="Radial density of Na+, Cl- and water in the liposome relative to bulk, with the phosphate density below" loading="lazy" width="1050" height="1050"></a><figcaption>Ions in the liposome with reaction-field electrostatics (5 blocks): the Cl⁻ excess in the lumen that PME reduces. Lower panel: phosphate density marking the two leaflets.</figcaption></figure>
+<figure><a href="md_np.webp" target="_blank" rel="noopener"><img src="md_np.webp" alt="Radial distribution of water and Na+ counter-ions around the nanoparticle centre, with the cDFT water contact distance marked" loading="lazy" width="1200" height="480"></a><figcaption>Nanoparticle model (q = −2, d = 1.99 nm) in water: g(r) of water and Na⁺ counter-ions from its centre. Dashed line: water contact distance in my cDFT model.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="sec" id="industry"><div class="wrap">
 <h2>Laboratory and industrial experience</h2>
 <div class="row"><div class="when">Jul to Sep 2023</div><div><h3>Intern</h3><p class="org">Mobarakeh Steel Company, Isfahan</p><p>Worked on separating tin from tin sludge in tinplate production.</p></div></div>
 <div class="row"><div class="when">Jun to Dec 2022</div><div><h3>Intern</h3><p class="org">Kimiagaran Espadana, Isfahan</p><p>Developed and ran laboratory experiments on electrodes and membranes for chlor-alkali electrolysis.</p></div></div>
 </div></section>
 
-<section class="sec" id="publications"><div class="wrap">
+<section class="sec alt" id="publications"><div class="wrap">
 <h2>Publications and presentations</h2>
 <div class="pub"><p>“DFT modeling of cationic, anionic, and neutral hybrid liposomes in two gastrointestinal media: effect of nanoparticle charge and size on zeta potential, ion selectivity, and EDL charge.”</p><span class="tag">Under review</span><span class="role">Second author. Submitted to Langmuir, 31 October 2026.</span></div>
 <div class="pub"><p>“Donnan, membrane, diffuse and zeta potentials in hybrid liposomes in three gastrointestinal media via DFT modeling.”</p><span class="tag prep">In revision</span><span class="role">First author. An earlier version was submitted to another journal; now being revised for resubmission.</span></div>
@@ -202,19 +228,19 @@ button.seg{border:1px solid #35506a;border-radius:999px}
 <div class="pub"><p>MSc thesis seminar: “Revolutionizing drug delivery: the flip-flop mechanism.”</p><span class="tag prep">Talk</span><span class="role">Isfahan University of Technology, Department of Physical Chemistry.</span></div>
 </div></section>
 
-<section class="sec alt" id="teaching"><div class="wrap">
+<section class="sec" id="teaching"><div class="wrap">
 <h2>Teaching and service</h2>
 <div class="row"><div class="when">2023 to present</div><div><h3>Teaching Assistant</h3><p class="org">Department of Physical Chemistry, IUT</p>
 <ul>
 <li>Physical Chemistry I &amp; II and quantum chemistry (lecture): ran recitation sessions and problem-solving workshops, graded exams and assignments, and gave individual consultations on theoretical concepts and computational applications.</li>
-<li>Physical Chemistry Laboratory I &amp; II: developed and supervised experimental protocols and student experiments, and evaluated laboratory reports and data analysis.</li>
+<li>Physical Chemistry Laboratory I &amp; II: supervised student experiments and evaluated laboratory reports.</li>
 <li>Currently teaching two BSc and two MSc students how to run the group’s classical DFT codes and interpret the results, at the request of my supervisor, Prof. Keshavarzi.</li></ul></div></div>
 <div class="row"><div class="when">IPhO 2024</div><div><h3>Volunteer, 54th International Physics Olympiad</h3><p class="org">Isfahan</p><p>Supported international delegations (about 200 students from over 40 countries) during cultural and excursion programs.</p></div></div>
 <div class="row"><div class="when">Student society</div><div><h3>Member, Central Scientific Association, IUT</h3><p>Participated in the national “Harekat” festival for university scientific associations.</p></div></div>
-<div class="row"><div class="when">Languages</div><div><p><b>English:</b> C1, EF SET English Certificate (64/100, August 2026); all academic work, including manuscript preparation, in English.<br><b>Persian:</b> native speaker.</p></div></div>
+<div class="row"><div class="when">Languages</div><div><p><b>English:</b> C1, EF SET English Certificate (64/100, August 2026).<br><b>Persian:</b> native speaker.</p></div></div>
 </div></section>
 
-<section class="sec" id="referees"><div class="wrap">
+<section class="sec alt" id="referees"><div class="wrap">
 <h2>Academic referees</h2>
 <div class="refs">
 <div class="ref"><b>Prof. Ezat Keshavarzi</b><span>Dept. of Physical Chemistry, IUT</span><a href="mailto:keshavrz@iut.ac.ir" data-copy="keshavrz@iut.ac.ir">keshavrz@iut.ac.ir</a></div>
